@@ -1,0 +1,2 @@
+[console_scripts]
+phone-guard = phone_guard.main:run
