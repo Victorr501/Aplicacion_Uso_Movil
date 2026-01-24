@@ -27,7 +27,7 @@ def run() -> None:
     
     detector = PhoneDetector(cfg.yolo_model)
     audio = AudioPlayer()
-    slideshow = Slideshow(SlideshowConfig(window_name="PhoneGuard - ALERTA", fullscreen=True))
+    slideshow = Slideshow(SlideshowConfig(window_name="PhoneGuard - ALERTA", fullscreen=False))
     
     cv2.namedWindow(cfg.window_name, cv2.WINDOW_NORMAL)
     
