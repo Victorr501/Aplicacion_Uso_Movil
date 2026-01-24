@@ -2,6 +2,7 @@ README.md
 pyproject.toml
 src/phone_guard/__init__.py
 src/phone_guard/camera.py
+src/phone_guard/config.py
 src/phone_guard/main.py
 src/phone_guard.egg-info/PKG-INFO
 src/phone_guard.egg-info/SOURCES.txt
@@ -9,5 +10,8 @@ src/phone_guard.egg-info/dependency_links.txt
 src/phone_guard.egg-info/entry_points.txt
 src/phone_guard.egg-info/requires.txt
 src/phone_guard.egg-info/top_level.txt
+src/phone_guard/actions/__init__.py
+src/phone_guard/actions/audio.py
+src/phone_guard/actions/slideshow.py
 src/phone_guard/utils/__init__.py
 src/phone_guard/utils/log.py

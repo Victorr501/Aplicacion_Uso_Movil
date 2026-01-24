@@ -4,6 +4,8 @@ Version: 0.1.0
 Summary: Detecta móvil con cámara y lanza acciones (fotos + música).
 Requires-Python: >=3.11
 Requires-Dist: opencv-python>=4.8
+Requires-Dist: pygame>=2.0
+Requires-Dist: ultralytics>8.0
 Provides-Extra: dev
 Requires-Dist: black>=24.0; extra == "dev"
 Requires-Dist: ruff>=0.4; extra == "dev"

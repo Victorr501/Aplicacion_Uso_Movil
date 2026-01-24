@@ -12,6 +12,7 @@ class AppConfig:
     # Recursos
     photos_dir: Path
     audio_dir: Path
+    alert_audio_file: Path
     
     # Cámera
     camera_index: int
@@ -19,6 +20,12 @@ class AppConfig:
     # UI / Control
     window_name: str
     exit_keys: tuple[int, ...]
+    lost_frame_to_close: int
+    
+    #Detección
+    yolo_model: str
+    trigger_frames: int
+    cooldown_seconds: float
     
 def load_config() -> AppConfig:
     """
@@ -35,7 +42,12 @@ def load_config() -> AppConfig:
         assets_dir=assets_dir,
         photos_dir=assets_dir / "photos",
         audio_dir=assets_dir / "audio",
+        alert_audio_file= assets_dir / "audio" / "ElNano.mp3",
         camera_index=0,
         window_name="PhoneGuard - Camera",
-        exit_keys=(ord("q"), 27)
+        exit_keys=(ord("q"), 27),
+        yolo_model="yolov8n.pt",
+        trigger_frames=5,
+        cooldown_seconds=2.0,
+        lost_frame_to_close=15,
     )

@@ -9,6 +9,8 @@ description = "Detecta móvil con cámara y lanza acciones (fotos + música)."
 requires-python = ">=3.11"
 dependencies = [
     "opencv-python>=4.8",
+    "pygame>=2.0",
+    "ultralytics>8.0",
 ]
 
 [project.optional-dependencies]
