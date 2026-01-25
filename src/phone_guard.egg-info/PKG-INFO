@@ -2,11 +2,13 @@ Metadata-Version: 2.4
 Name: phone-guard
 Version: 0.1.0
 Summary: Detecta móvil con cámara y lanza acciones (fotos + música).
-Requires-Python: >=3.11
-Requires-Dist: opencv-python>=4.8
+Requires-Python: <3.13,>=3.11
+Requires-Dist: opencv-contrib-python==4.11.0.86
 Requires-Dist: pygame>=2.0
-Requires-Dist: ultralytics>8.0
+Requires-Dist: ultralytics>=8.0
+Requires-Dist: mediapipe==0.10.21
 Provides-Extra: dev
 Requires-Dist: black>=24.0; extra == "dev"
 Requires-Dist: ruff>=0.4; extra == "dev"
 Requires-Dist: pytest>=8.0; extra == "dev"
+Requires-Dist: mediapipe==0.10.21; extra == "dev"

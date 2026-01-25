@@ -20,7 +20,7 @@ class AppConfig:
     # UI / Control
     window_name: str
     exit_keys: tuple[int, ...]
-    lost_frame_to_close: int
+    lost_frames_to_close: int
     
     #Detección
     yolo_model: str
@@ -49,5 +49,5 @@ def load_config() -> AppConfig:
         yolo_model="yolov8n.pt",
         trigger_frames=5,
         cooldown_seconds=2.0,
-        lost_frame_to_close=15,
+        lost_frames_to_close=15,
     )

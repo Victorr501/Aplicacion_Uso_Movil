@@ -3,7 +3,9 @@ pyproject.toml
 src/phone_guard/__init__.py
 src/phone_guard/camera.py
 src/phone_guard/config.py
+src/phone_guard/detector.py
 src/phone_guard/main.py
+src/phone_guard/use_detector.py
 src/phone_guard.egg-info/PKG-INFO
 src/phone_guard.egg-info/SOURCES.txt
 src/phone_guard.egg-info/dependency_links.txt
