@@ -51,7 +51,7 @@ def run() -> None:
         while True:
             frame = cam.read()
 
-            phone_present, using_phone, phone_box = use_detector.detect(frame)
+            phone_present, using_phone, phone_box, hand_boxes = use_detector.detect(frame)
 
             # Debug overlay
             cv2.putText(
@@ -73,6 +73,11 @@ def run() -> None:
                     (0, 255, 0),
                     2,
                 )
+                
+            # Dibujar cajas de manos (hand_boxes es una lista de (x1,y1,x2,y2))
+            for (x1, y1, x2, y2) in hand_boxes:
+                cv2.rectangle(frame, (x1, y1), (x2, y2), (255, 0, 0), 2)
+
 
             cv2.imshow(cfg.window_name, frame)
 

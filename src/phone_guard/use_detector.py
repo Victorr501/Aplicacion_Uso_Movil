@@ -72,24 +72,29 @@ class PhoneUseDetector:
         )
 
 
-    def detect(self, frame_bgr: np.ndarray) -> tuple[bool, bool, Optional[DetectionBox]]:
+    def detect(self, frame_bgr: np.ndarray) -> tuple[bool, bool, Optional[DetectionBox], list[tuple[int, int, int, int]]]:
         """
-        Retorna (phone_present, using_phone, phone_box)
+        Retorna (phone_present, using_phone, phone_box, hand_boxes)
+        hand_boxes: lista de (x1,y1,x2,y2) en píxeles
         """
         phone_box_obj = self.phone_detector.get_best_phone_box(frame_bgr)
         if phone_box_obj is None:
-            return (False, False, None)
+            return (False, False, None, [])
 
         phone_box = (phone_box_obj.x1, phone_box_obj.y1, phone_box_obj.x2, phone_box_obj.y2)
 
         frame_rgb = cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)
         res = self._hands.process(frame_rgb)
 
+        hand_boxes: list[tuple[int, int, int, int]] = []
+
         if not res.multi_hand_landmarks:
-            return (True, False, phone_box_obj)
+            return (True, False, phone_box_obj, hand_boxes)
 
         h, w = frame_bgr.shape[:2]
         phone_cx, phone_cy = _center(phone_box)
+
+        using_phone = False
 
         for hand in res.multi_hand_landmarks:
             xs = [lm.x for lm in hand.landmark]
@@ -100,6 +105,7 @@ class PhoneUseDetector:
             x2 = int(max(xs) * w)
             y2 = int(max(ys) * h)
             hand_box = (x1, y1, x2, y2)
+            hand_boxes.append(hand_box)
 
             iou_val = _iou(phone_box, hand_box)
 
@@ -117,6 +123,6 @@ class PhoneUseDetector:
                 using = iou_ok or dist_ok
 
             if using:
-                return (True, True, phone_box_obj)
+                using_phone = True
 
-        return (True, False, phone_box_obj)
+        return (True, using_phone, phone_box_obj, hand_boxes)
